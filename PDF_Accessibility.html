@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A detailed learning guide to PDF accessibility, remediation, tagging, testing and validation.">
+<title>Complete PDF Accessibility Guide – 26 Topics</title>
+<style>
+:root{--navy:#15365b;--blue:#245b91;--pale:#edf4fb;--ink:#202a35;--muted:#536273;--line:#d7e0e9;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif}
+a{color:#124f88;text-underline-offset:3px}
+a:focus,button:focus{outline:3px solid #e39b18;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px;z-index:10}
+.skip:focus{left:10px}
+header{background:linear-gradient(120deg,#15365b,#28699e);color:#fff;padding:48px 20px}
+.hero{max-width:1150px;margin:auto}
+header h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 12px}
+header p{font-size:1.1rem;max-width:850px;margin:0;color:#edf5ff}
+.layout{max-width:1250px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:24px;align-items:start}
+nav{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}
+nav h2{font-size:1.1rem;margin:0 0 10px;color:var(--navy)}
+nav ol{padding-left:22px;margin:0}
+nav li{margin:4px 0;font-size:.91rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{min-width:0}
+.intro,.topic,.workflow,.references{background:#fff;border:1px solid var(--line);border-radius:12px;padding:25px;margin-bottom:20px;box-shadow:0 2px 8px #15365b0a}
+h2{color:var(--navy);line-height:1.3}
+.topic h2{font-size:1.55rem;margin-top:0}
+h3{color:#244f78;margin:22px 0 8px;font-size:1.08rem}
+p{margin:8px 0 14px}
+ul,ol{padding-left:25px}
+li{margin:5px 0}
+.note{border-left:4px solid #3577ad;background:var(--pale);padding:12px 15px;margin:14px 0;border-radius:0 7px 7px 0}
+.warning{border-left-color:#c17a17;background:#fff7e8}
+code{background:#edf1f5;padding:2px 5px;border-radius:4px;font-family:Consolas,monospace}
+pre{background:#172433;color:#f3f7fb;padding:16px;border-radius:8px;overflow:auto;line-height:1.5}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+caption{text-align:left;font-weight:bold;margin-bottom:7px}
+th,td{border:1px solid #aebdca;padding:9px;text-align:left;vertical-align:top}
+th{background:#eaf1f7}
+footer{background:#15365b;color:#fff;text-align:center;padding:25px;margin-top:35px}
+.small{color:var(--muted);font-size:.93rem}
+.toplink{display:inline-block;margin-top:10px;font-size:.9rem}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}nav ol{columns:2}}
+@media(max-width:520px){nav ol{columns:1}.topic,.intro,.workflow,.references{padding:18px}}
+@media print{body{background:#fff}.layout{display:block;max-width:none}nav{position:static;max-height:none;break-after:page}.topic,.intro{box-shadow:none;break-inside:avoid}header{background:#fff;color:#000;padding:20px}header p{color:#222}footer{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to main content</a>
+<header id="top">
+ <div class="hero">
+  <h1>Complete PDF Accessibility Guide</h1>
+  <p>Detailed learning material covering 26 core topics in accessible PDF creation, remediation, quality assurance, validation and assistive-technology testing.</p>
+ </div>
+</header>
+<div class="layout">
+<nav aria-label="Table of contents">
+ <h2>Contents – 26 Topics</h2>
+ <ol>
+  <li><a href="#t1">PDF Accessibility Fundamentals</a></li>
+  <li><a href="#t2">Accessibility Standards</a></li>
+  <li><a href="#t3">PDF Structure and Tags</a></li>
+  <li><a href="#t4">Document Properties</a></li>
+  <li><a href="#t5">OCR and Scanned PDFs</a></li>
+  <li><a href="#t6">Tag Tree</a></li>
+  <li><a href="#t7">Heading Hierarchy</a></li>
+  <li><a href="#t8">Reading Order</a></li>
+  <li><a href="#t9">Paragraphs and Text</a></li>
+  <li><a href="#t10">Lists</a></li>
+  <li><a href="#t11">Tables</a></li>
+  <li><a href="#t12">Images and Alt Text</a></li>
+  <li><a href="#t13">Decorative Content</a></li>
+  <li><a href="#t14">Hyperlinks</a></li>
+  <li><a href="#t15">Forms</a></li>
+  <li><a href="#t16">Language and Pronunciation</a></li>
+  <li><a href="#t17">Color and Contrast</a></li>
+  <li><a href="#t18">Bookmarks and Navigation</a></li>
+  <li><a href="#t19">Metadata and Title</a></li>
+  <li><a href="#t20">Headers and Footers</a></li>
+  <li><a href="#t21">Complex Layouts</a></li>
+  <li><a href="#t22">Adobe Acrobat Pro Workflow</a></li>
+  <li><a href="#t23">PAC Validation</a></li>
+  <li><a href="#t24">Screen Reader Testing</a></li>
+  <li><a href="#t25">Common Errors and Fixes</a></li>
+  <li><a href="#t26">Final QA and Delivery</a></li>
+ </ol>
+</nav>
+<main id="main-content">
+<section class="intro">
+ <h2>How to Use This Guide</h2>
+ <p>This guide is designed for PDF accessibility specialists and document production professionals. It explains the purpose of each accessibility feature, what to inspect, common remediation approaches, and how to verify the result.</p>
+ <div class="note"><strong>Important:</strong> Automated checkers identify many technical issues, but they cannot reliably judge every context-dependent item. Always combine automated validation with manual inspection and assistive-technology testing.</div>
+ <p class="small">The exact legal or technical requirements depend on the applicable standard, jurisdiction, document type and project specification. Confirm the required conformance target before beginning remediation.</p>
+</section>
+
+<section class="topic" id="t1">
+<h2>1. PDF Accessibility Fundamentals</h2>
+<h3>What is PDF accessibility?</h3>
+<p>PDF accessibility means preparing a PDF so that people with different abilities can perceive, understand, navigate and interact with its content. This includes people who use screen readers, keyboard navigation, magnification, speech input or other assistive technologies.</p>
+<h3>Why it matters</h3>
+<ul><li>Screen-reader users need meaningful structure and a logical reading sequence.</li><li>Users with low vision may need selectable text, zoom support and sufficient contrast.</li><li>Keyboard users need a usable navigation path and accessible interactive controls.</li><li>Accessible structure also improves document navigation, reuse and maintainability.</li></ul>
+<h3>What makes a PDF accessible?</h3>
+<p>A well-remediated PDF generally contains searchable text, a meaningful tag structure, logical reading order, correctly identified headings, lists and tables, useful alternative text, descriptive links, document language, a meaningful title and accessible form controls where applicable.</p>
+<div class="note"><strong>Key principle:</strong> A PDF can look visually correct and still be inaccessible. Visual appearance and underlying document structure must both be checked.</div>
+</section>
+
+<section class="topic" id="t2">
+<h2>2. Accessibility Standards and Guidelines</h2>
+<h3>WCAG</h3>
+<p>The Web Content Accessibility Guidelines (WCAG) provide technology-independent success criteria organized around four principles: Perceivable, Operable, Understandable and Robust (POUR). WCAG is often used as a basis for evaluating digital documents, including PDFs, where adopted by a policy or specification.</p>
+<h3>Section 508</h3>
+<p>In the United States, Section 508 requires federal agencies to make their information and communication technology accessible. The Revised 508 Standards incorporate WCAG 2.0 Level A and AA for covered web content and non-web documents, subject to the applicable provisions and exceptions.</p>
+<h3>ADA</h3>
+<p>The Americans with Disabilities Act is a US civil-rights law. Its application to digital content depends on the relevant title, context, regulations and legal interpretation. Do not treat the ADA as a PDF tagging checklist by itself.</p>
+<h3>PDF/UA</h3>
+<p>PDF/UA is the ISO standard family for universally accessible PDF documents. It defines technical requirements for PDF structure and accessibility. A document that passes one checker is not automatically certified as conforming to every standard.</p>
+<div class="note warning"><strong>Project control:</strong> Confirm the required version, level and jurisdiction (for example, WCAG 2.1 AA or a PDF/UA requirement) before remediation. Do not claim compliance without evidence.</div>
+</section>
+
+<section class="topic" id="t3">
+<h2>3. PDF Structure and Tags</h2>
+<p>PDF tags provide a semantic layer that describes what content represents, rather than only how it looks. Assistive technology can use this structure to identify headings, paragraphs, lists, tables, figures and other elements.</p>
+<h3>Common standard structure elements</h3>
+<table><caption>Examples of PDF structure tags</caption><thead><tr><th>Tag</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>Document</code></td><td>Contains the main document structure.</td></tr>
+<tr><td><code>H1</code>–<code>H6</code></td><td>Represent headings at different levels.</td></tr>
+<tr><td><code>P</code></td><td>Represents a paragraph.</td></tr>
+<tr><td><code>L</code>, <code>LI</code></td><td>Represent a list and its list items.</td></tr>
+<tr><td><code>Table</code>, <code>TR</code>, <code>TH</code>, <code>TD</code></td><td>Represent a data table, rows, header cells and data cells.</td></tr>
+<tr><td><code>Figure</code></td><td>Represents meaningful non-text content such as an image.</td></tr>
+<tr><td><code>Link</code></td><td>Represents a hyperlink structure element.</td></tr>
+</tbody></table>
+<h3>Tagging checks</h3>
+<ul><li>Every meaningful content item should be represented in the structure tree.</li><li>Tags should describe the content accurately.</li><li>Tag nesting should follow the intended hierarchy.</li><li>Content should not be missing, duplicated or placed under an incorrect tag.</li></ul>
+</section>
+
+<section class="topic" id="t4">
+<h2>4. Document Properties and Initial Setup</h2>
+<p>Document properties provide important information to users and assistive technologies. In Adobe Acrobat Pro, open the document properties dialog and inspect the Description and Initial View settings.</p>
+<ul><li><strong>Title:</strong> Enter a concise, meaningful document title.</li><li><strong>Author:</strong> Provide the author or organization when required by the project.</li><li><strong>Subject:</strong> Describe the document's purpose.</li><li><strong>Keywords:</strong> Add relevant terms if the workflow uses them.</li><li><strong>Initial view:</strong> Set the window title to display the document title when appropriate.</li><li><strong>Security:</strong> Check that security settings do not prevent assistive technology from accessing text.</li></ul>
+<p>After changing properties, save the file and reopen it to confirm that the settings were retained.</p>
+</section>
+
+<section class="topic" id="t5">
+<h2>5. OCR and Scanned PDFs</h2>
+<p>A scanned PDF may contain page images rather than selectable text. Optical Character Recognition (OCR) analyzes the image and creates a searchable text layer.</p>
+<h3>Recommended process</h3>
+<ol><li>Inspect page quality, orientation, skew, blur and contrast.</li><li>Rotate or deskew pages where necessary.</li><li>Run OCR using an appropriate document language.</li><li>Review the recognized text against the page image.</li><li>Correct recognition errors, especially names, numbers, symbols and punctuation.</li><li>Proceed with tagging and reading-order remediation.</li></ol>
+<h3>Common OCR problems</h3>
+<p>OCR can confuse similar characters, omit text in low-quality scans, misread columns, combine words or produce incorrect reading sequences. Tables, handwriting, mathematical notation and complex layouts need additional manual review.</p>
+<div class="note"><strong>Remember:</strong> OCR makes text searchable; it does not by itself create a fully accessible, correctly tagged PDF.</div>
+</section>
+
+<section class="topic" id="t6">
+<h2>6. Understanding the Tag Tree</h2>
+<p>The tag tree is the hierarchical structure shown in the Tags panel in Acrobat. It represents the semantic organization of the document.</p>
+<h3>How to inspect it</h3>
+<ul><li>Expand and collapse nodes to review the hierarchy.</li><li>Select a tag and use the highlight or content-selection feature to identify the associated page content.</li><li>Check that each tag contains the correct marked content or child elements.</li><li>Look for empty tags, duplicate tags, misplaced content and unexpected nesting.</li><li>Confirm that the sequence of tags follows the intended reading order.</li></ul>
+<p>Use meaningful parent-child relationships. For example, a list should contain list-item structures, and a table should contain rows and cells. Avoid placing unrelated page content inside a single generic tag.</p>
+</section>
+
+<section class="topic" id="t7">
+<h2>7. Heading Hierarchy</h2>
+<p>Headings create a navigable outline and communicate the organization of the document. Screen-reader users may navigate by heading level to find a topic quickly.</p>
+<h3>Good heading practice</h3>
+<ul><li>Use <code>H1</code> for the main document heading where appropriate.</li><li>Use lower levels to represent sections and subsections.</li><li>Do not skip levels without a structural reason (for example, jumping from H1 to H3).</li><li>Use headings for actual section titles, not merely for text that is bold or large.</li><li>Do not tag ordinary paragraphs as headings just to make them sound important.</li></ul>
+<h3>Example hierarchy</h3>
+<pre>H1  Annual Accessibility Report
+  H2  Introduction
+  H2  Audit Findings
+    H3  Document Structure
+    H3  Alternative Text
+  H2  Recommendations</pre>
+<p>Check both the visual page and the tag tree. A heading's tag level should match its role in the document outline.</p>
+</section>
+
+<section class="topic" id="t8">
+<h2>8. Reading Order</h2>
+<p>Reading order is the sequence in which content is presented to assistive technology. It is especially important for multi-column pages, sidebars, callouts, charts and pages containing floating objects.</p>
+<h3>How to review reading order</h3>
+<ol><li>Open the Reading Order or Order panel in Acrobat.</li><li>Inspect the page visually and identify the intended sequence.</li><li>Compare the sequence with the tags and content order.</li><li>Use the relevant Acrobat tools to correct content grouping and order.</li><li>Repeat the review on every page with a complex layout.</li></ol>
+<p>For a two-column page, the intended sequence may be down the first column and then down the second column. However, follow the document's actual design and meaning rather than applying one automatic rule to every page.</p>
+<div class="note warning"><strong>Common error:</strong> A PDF may have all text tagged but still read in the wrong sequence. Always test the logical reading experience.</div>
+</section>
+
+<section class="topic" id="t9">
+<h2>9. Paragraphs and Text Content</h2>
+<p>Ordinary prose should generally be tagged as paragraphs using the <code>P</code> structure element. This helps assistive technology distinguish paragraphs from headings, labels and other content types.</p>
+<ul><li>Keep each paragraph's text in a logical sequence.</li><li>Do not split a sentence into unrelated tags without a reason.</li><li>Check that text is not missing, repeated or hidden from the structure tree.</li><li>Review text that has been converted to outlines or images; it may need an accessible text alternative.</li><li>Preserve meaningful punctuation, symbols and reading sequence.</li></ul>
+<p>Decorative spacing, page layout and visual line breaks should not create confusing semantic structures. A line break in a visual paragraph does not necessarily mean a new paragraph.</p>
+</section>
+
+<section class="topic" id="t10">
+<h2>10. Accessible Lists</h2>
+<p>Lists should be tagged as lists so that assistive technology can announce their structure and item relationships.</p>
+<h3>Typical list structure</h3>
+<ul><li><code>L</code> – list container</li><li><code>LI</code> – each list item</li><li><code>Lbl</code> – the bullet, number or label when represented separately</li><li><code>LBody</code> – the body of the list item</li></ul>
+<h3>List remediation checks</h3>
+<ul><li>Confirm that every item belongs to the correct list.</li><li>Check that numbering or bullet labels are associated with their items.</li><li>Preserve nested list levels.</li><li>Do not tag a visually aligned group of unrelated paragraphs as a list unless it is semantically a list.</li><li>Check that continuation paragraphs remain associated with the correct item.</li></ul>
+<p>After remediation, navigate through the list with a screen reader and confirm that item boundaries and nesting are understandable.</p>
+</section>
+
+<section class="topic" id="t11">
+<h2>11. Accessible Tables</h2>
+<p>Tables are used to communicate relationships between row and column data. Correct table structure is essential because a screen reader needs to associate each data cell with its relevant header cells.</p>
+<h3>Common table tags</h3>
+<ul><li><code>Table</code> – table container.</li><li><code>TR</code> – table row.</li><li><code>TH</code> – header cell.</li><li><code>TD</code> – data cell.</li></ul>
+<h3>Remediation and verification</h3>
+<ol><li>Determine whether the content is genuinely tabular data or simply a visual layout.</li><li>Confirm that rows and cells are tagged correctly.</li><li>Identify row and column headers.</li><li>Set header scope or explicit header associations as required by the table structure and PDF tools.</li><li>Review merged cells, multi-level headers and irregular tables manually.</li><li>Check that the reading order follows the logical row and column relationships.</li></ol>
+<div class="note"><strong>Important:</strong> Complex tables may need explicit header-cell associations. A table checker alone may not determine whether the associations make sense to a reader.</div>
+</section>
+
+<section class="topic" id="t12">
+<h2>12. Images, Figures and Alternative Text</h2>
+<p>Alternative text (alt text) communicates the purpose or essential information of meaningful non-text content to people who cannot see it.</p>
+<h3>Writing useful alt text</h3>
+<ul><li>Describe the image's purpose in its context.</li><li>Keep the description concise but include information needed to understand the document.</li><li>Avoid unnecessary phrases such as “image of” when the context already identifies it as a figure.</li><li>Do not repeat nearby text if it adds no useful information.</li><li>For charts and diagrams, convey the key trend, relationship or conclusion; provide detailed data elsewhere when needed.</li></ul>
+<h3>Acrobat workflow</h3>
+<p>Identify meaningful figures in the Tags or Reading Order tools, ensure they use a Figure structure element, and add or edit alternate text through the relevant tag properties. Then verify the result using a screen reader.</p>
+<div class="note warning"><strong>Do not guess:</strong> If the meaning of an image is unclear, consult the document owner or source material instead of inventing a description.</div>
+</section>
+
+<section class="topic" id="t13">
+<h2>13. Decorative Content and Artifacts</h2>
+<p>Decorative content does not convey information and should generally be hidden from the accessibility structure so that it does not create unnecessary announcements.</p>
+<p>Examples may include purely decorative lines, background shapes, ornamental flourishes and repeated visual separators. In PDF structure, such content can often be marked as an artifact.</p>
+<h3>Artifact checks</h3>
+<ul><li>Confirm that the item is genuinely decorative.</li><li>Do not artifact meaningful icons, labels, chart elements or instructions.</li><li>Check repeated headers and footers against the project's requirements and the document's navigation needs.</li><li>Verify that artifacting has not hidden meaningful text or content.</li></ul>
+<p>Artifacts are not a replacement for appropriate tagging. Use them only for content that should not be exposed as meaningful document content.</p>
+</section>
+
+<section class="topic" id="t14">
+<h2>14. Accessible Hyperlinks</h2>
+<p>Links should be identifiable, understandable and usable. A user should be able to determine the purpose of a link from its text or accessible context.</p>
+<h3>Good link practice</h3>
+<ul><li>Use descriptive link text, such as “Download the annual report,” rather than “Click here.”</li><li>Ensure the link annotation is associated with a Link structure element.</li><li>Confirm that the clickable area matches the visible link text.</li><li>Check that the destination is correct and available.</li><li>Ensure links can be reached and activated with the keyboard.</li><li>Provide context when a link opens a file or external website, where appropriate.</li></ul>
+<p>After merging or modifying PDFs, test every important link. A visible link may remain on the page while its underlying destination becomes invalid.</p>
+</section>
+
+<section class="topic" id="t15">
+<h2>15. Accessible PDF Forms</h2>
+<p>Interactive PDF forms need accessible field names, instructions, keyboard operation and understandable error handling.</p>
+<h3>Form-field requirements</h3>
+<ul><li>Give every field a meaningful tooltip or accessible name.</li><li>Associate visible labels with the correct fields.</li><li>Use appropriate field types and logical tab order.</li><li>Ensure radio buttons and checkboxes have clear group and option labels.</li><li>Make required fields and input formats clear to users.</li><li>Provide useful validation messages and instructions.</li></ul>
+<p>Test form fields using only the keyboard and with a screen reader. Confirm that focus order follows the form's intended sequence and that users can identify, complete and submit each field.</p>
+</section>
+
+<section class="topic" id="t16">
+<h2>16. Document Language and Pronunciation</h2>
+<p>Setting the document's primary language helps screen readers choose appropriate pronunciation rules. If a document contains passages in another language, those passages may need a language override at the relevant structure element.</p>
+<h3>What to check</h3>
+<ul><li>Set the correct primary document language in the PDF properties.</li><li>Identify substantial passages written in a different language.</li><li>Set language changes at the appropriate content or structure level when supported.</li><li>Check abbreviations, acronyms and unusual terms in context.</li><li>Listen to important passages with a screen reader to identify pronunciation problems.</li></ul>
+<p>Do not set a language based only on the filename or organization. Use the language actually used in the document.</p>
+</section>
+
+<section class="topic" id="t17">
+<h2>17. Color, Contrast and Visual Presentation</h2>
+<p>Color should not be the only way information is communicated. Text and important visual elements should have sufficient contrast against their backgrounds for users with low vision or color-vision differences.</p>
+<h3>Practical checks</h3>
+<ul><li>Check text and background contrast against the project's applicable WCAG criteria.</li><li>Use labels, patterns, symbols or text in addition to color to convey meaning.</li><li>Check charts, diagrams, buttons and form controls, not just body text.</li><li>Ensure text remains readable when zoomed.</li><li>Avoid placing text over busy images without adequate contrast.</li></ul>
+<p>For WCAG 2.1 AA, the usual minimum contrast ratio is 4.5:1 for normal text and 3:1 for large text, subject to the standard's defined exceptions. Contrast calculations do not replace a visual usability review.</p>
+</section>
+
+<section class="topic" id="t18">
+<h2>18. Bookmarks and Document Navigation</h2>
+<p>Bookmarks provide a navigation panel that lets users jump to important sections. They are especially useful in long reports, manuals and reference documents.</p>
+<h3>Bookmark best practices</h3>
+<ul><li>Create bookmarks for major sections and useful subsections.</li><li>Use concise labels that match the section headings.</li><li>Arrange bookmarks in a logical hierarchy.</li><li>Check that every bookmark points to the correct page or location.</li><li>Keep bookmark labels consistent with the document outline.</li></ul>
+<p>Bookmarks supplement, but do not replace, a correctly tagged heading hierarchy. Test them after page insertion, deletion or document merging.</p>
+</section>
+
+<section class="topic" id="t19">
+<h2>19. Metadata and Document Title</h2>
+<p>Metadata helps users identify a document and can support search, organization and document management. The PDF should have a meaningful title that is distinct from a technical filename where possible.</p>
+<h3>Metadata review</h3>
+<ul><li>Set a clear document title.</li><li>Confirm the title is displayed in the document window when appropriate.</li><li>Review author, subject and other metadata fields required by the project.</li><li>Remove misleading template values or obsolete metadata when permitted.</li><li>Check that metadata does not expose information that should not be published.</li></ul>
+<p>Metadata is useful, but it does not replace tags, reading order, alternative text or other accessibility features.</p>
+</section>
+
+<section class="topic" id="t20">
+<h2>20. Headers, Footers and Page Numbers</h2>
+<p>Headers and footers can contain meaningful information, such as chapter names, confidentiality notices or page numbers. Other repeated elements may be decorative. Their treatment should reflect their purpose and the document requirements.</p>
+<h3>Review approach</h3>
+<ul><li>Identify which repeated items convey useful information.</li><li>Ensure meaningful content is available to assistive technology where needed.</li><li>Consider whether repeated content creates excessive announcements on every page.</li><li>Use artifact treatment for purely decorative repeated content when appropriate.</li><li>Check that page numbers are correct after document edits or merging.</li></ul>
+<p>Do not automatically artifact all headers and footers. A running section title or other contextual information may be important to the reader.</p>
+</section>
+
+<section class="topic" id="t21">
+<h2>21. Complex Layouts and Multi-Column Documents</h2>
+<p>Complex pages may include multiple columns, sidebars, callout boxes, footnotes, captions, charts and floating text. Their visual positions do not always match the intended reading sequence.</p>
+<h3>Remediation strategy</h3>
+<ol><li>Identify the main content flow and supporting content.</li><li>Determine how a reader should move through the page.</li><li>Inspect the tag tree and content order.</li><li>Group related content logically, including captions with figures where appropriate.</li><li>Check footnotes, references and callouts for meaningful relationships.</li><li>Test the page with a screen reader and compare the spoken sequence with the visual design.</li></ol>
+<p>For especially complex pages, coordinate with the document owner or designer if the layout itself prevents a clear accessible reading experience.</p>
+</section>
+
+<section class="topic" id="t22">
+<h2>22. Adobe Acrobat Pro Remediation Workflow</h2>
+<p>Adobe Acrobat Pro provides tools for examining and repairing many PDF accessibility issues. The exact menu names may vary by version.</p>
+<h3>Suggested end-to-end workflow</h3>
+<ol><li>Open the original PDF and save a working copy.</li><li>Review document properties, security and page quality.</li><li>Run the accessibility check to identify potential issues.</li><li>Run OCR if pages contain scanned images without usable text.</li><li>Add or repair tags and inspect the tag tree.</li><li>Correct heading levels, lists, tables and figures.</li><li>Review reading order on every page, especially complex pages.</li><li>Fix links, form fields, language and metadata.</li><li>Run the checker again and resolve applicable findings.</li><li>Save, close and reopen the PDF before final validation.</li></ol>
+<div class="note"><strong>Workflow tip:</strong> Keep an untouched source copy and a clearly named working copy. Use version control or a change log for large remediation projects.</div>
+</section>
+
+<section class="topic" id="t23">
+<h2>23. PAC Validator and Automated Validation</h2>
+<p>PAC (PDF Accessibility Checker) is commonly used to inspect technical accessibility characteristics of PDF files. It can help identify structural problems and produce reports for review.</p>
+<h3>Validation process</h3>
+<ol><li>Save the final candidate PDF.</li><li>Open it in the supported PAC version.</li><li>Run the accessibility analysis.</li><li>Review the report and understand each failed or flagged item.</li><li>Return to the authoring or remediation tool to correct applicable issues.</li><li>Run PAC again and retain the final report according to project requirements.</li></ol>
+<h3>Understand the limits</h3>
+<p>A pass result does not prove that every image description is meaningful, every table is understandable, every reading sequence is logical or every link has a useful name. Some checks require human judgment. Confirm the exact PAC version and the standard or profile used for the project.</p>
+</section>
+
+<section class="topic" id="t24">
+<h2>24. Screen Reader Testing</h2>
+<p>Screen-reader testing helps confirm how a person using assistive technology experiences the PDF. NVDA is a widely used Windows screen reader; other environments may use different assistive technologies.</p>
+<h3>Manual test areas</h3>
+<ul><li>Open the PDF and confirm that the document title and language are available as expected.</li><li>Read through pages in sequence and listen for missing, repeated or misplaced content.</li><li>Navigate by headings and confirm the hierarchy makes sense.</li><li>Navigate lists and tables and check that relationships are announced correctly.</li><li>Check figure descriptions and meaningful link names.</li><li>Move through form fields using the keyboard and confirm labels and instructions.</li><li>Check that the reading sequence matches the intended content flow.</li></ul>
+<p>Record the screen reader, version, PDF viewer and test environment used. A manual test should complement—not replace—technical validation.</p>
+</section>
+
+<section class="topic" id="t25">
+<h2>25. Common PDF Accessibility Errors and Fixes</h2>
+<table><caption>Common issues and suggested investigation</caption><thead><tr><th>Issue</th><th>What to inspect</th><th>Typical correction</th></tr></thead><tbody>
+<tr><td>Document is not tagged</td><td>Tags panel and document structure</td><td>Create a suitable tag structure and review all content.</td></tr>
+<tr><td>Incorrect heading order</td><td>Heading levels and outline</td><td>Apply semantic heading levels that reflect the hierarchy.</td></tr>
+<tr><td>Reading order is incorrect</td><td>Order panel and screen-reader output</td><td>Reorder content to match the logical reading sequence.</td></tr>
+<tr><td>Figure has no alt text</td><td>Figure tag and image purpose</td><td>Add meaningful alternative text or artifact decorative content.</td></tr>
+<tr><td>Table headers are not identified</td><td>TH/TD tags and associations</td><td>Identify header cells and establish correct associations.</td></tr>
+<tr><td>Link is not accessible</td><td>Link tag, annotation and destination</td><td>Provide descriptive link text and a working destination.</td></tr>
+<tr><td>Scanned text is unavailable</td><td>Text selection and OCR quality</td><td>Run OCR and proofread the recognized text.</td></tr>
+<tr><td>Document language is missing</td><td>Document properties</td><td>Set the correct primary language.</td></tr>
+<tr><td>Form field has no name</td><td>Field properties and tooltip</td><td>Provide a meaningful accessible name and label.</td></tr>
+<tr><td>Bookmarks are inaccurate</td><td>Bookmark panel and destinations</td><td>Update labels, hierarchy and destinations.</td></tr>
+</tbody></table>
+<p>Always investigate the root cause. A single underlying tagging or content-order problem may create multiple checker warnings.</p>
+</section>
+
+<section class="topic" id="t26">
+<h2>26. Final Quality Assurance and Delivery</h2>
+<p>Final quality assurance confirms that the remediated PDF is technically sound, understandable and ready for delivery under the agreed project requirements.</p>
+<h3>Final QA checklist</h3>
+<ul>
+<li>Confirm the correct source file and final version.</li>
+<li>Check document title, language and metadata.</li>
+<li>Confirm all meaningful content is represented in the tag tree.</li>
+<li>Review heading hierarchy and tag nesting.</li>
+<li>Check reading order on every page.</li>
+<li>Verify lists, tables, figures and alternative text.</li>
+<li>Test links, bookmarks and form fields where present.</li>
+<li>Check OCR accuracy and text completeness.</li>
+<li>Run the required automated validation tool.</li>
+<li>Perform manual visual and screen-reader checks.</li>
+<li>Confirm the PDF opens correctly and has no unexpected editing or security restrictions.</li>
+<li>Save validation reports and document any accepted exceptions.</li>
+</ul>
+<h3>Delivery documentation</h3>
+<p>Record the file name, version, date, remediation scope, validation tool and version, test environment, outstanding issues and any agreed exceptions. Deliver the final PDF and supporting evidence using the project's naming and storage rules.</p>
+<div class="note"><strong>Definition of done:</strong> The PDF has been checked against the agreed requirements, automated findings have been reviewed, manual checks have been completed, and remaining limitations have been documented transparently.</div>
+</section>
+
+<section class="workflow">
+<h2>Recommended PDF Accessibility Workflow</h2>
+<p><strong>Assess → OCR (if needed) → Tag → Fix Reading Order → Remediate Content → Validate → Screen Reader Test → Final Quality Check → Deliver</strong></p>
+<p>Use this sequence as a general workflow. Some documents require repeated cycles between remediation, validation and manual testing.</p>
+</section>
+
+<section class="references">
+<h2>Useful Official Resources</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer">W3C – WCAG 2.1 Recommendation</a></li>
+<li><a href="https://www.section508.gov/" target="_blank" rel="noopener noreferrer">U.S. Section 508 resources</a></li>
+<li><a href="https://www.pdfa.org/" target="_blank" rel="noopener noreferrer">PDF Association – PDF standards information</a></li>
+<li><a href="https://www.adobe.com/acrobat/resources/document-accessibility.html" target="_blank" rel="noopener noreferrer">Adobe – Document accessibility resources</a></li>
+<li><a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer">NV Access – NVDA screen reader</a></li>
+</ul>
+<p class="small">Use the current official documentation and the specific standard version required by your project. This guide is educational material, not a legal certification or substitute for the applicable standard.</p>
+</section>
+<p><a class="toplink" href="#top">Back to top ↑</a></p>
+</main>
+</div>
+<footer><p>PDF Accessibility Learning Guide · 26 Detailed Topics</p></footer>
+</body>
+</html>
